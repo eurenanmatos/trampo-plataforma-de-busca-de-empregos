@@ -1,0 +1,108 @@
+services:
+  lab_info:
+    image: busybox:1.36
+    container_name: trampo-plataforma-de-busca-de-empregos-info
+    depends_on:
+      db:
+        condition: service_healthy
+      db_admin:
+        condition: service_started
+      backend:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        printf '%s\n' \
+        "=== DEV LAB STACK ===" \
+        "Projeto: trampo-plataforma-de-busca-de-empregos" \
+        "Banco: MySQL + phpMyAdmin -> localhost:3306" \
+        "Admin DB: localhost:8080" \
+        "Backend: Node.js / Express -> localhost:8000" \
+        "Frontend: Nenhum frontend" \
+        "=== ACESSOS ===" \
+        "MySQL root: root / admin" \
+        "MySQL app: labuser / admin" \
+        "phpMyAdmin: http://localhost:8080/" \
+        "=== ONDE ALTERAR ===" \
+        "Banco: ./database/init/01-schema.sql" \
+        "Infra Docker: ./docker-compose.yml e ./.env" \
+        "Backend (Node.js / Express): ./backend/src/server.js"
+        sleep infinity
+    restart: "no"
+
+  db:
+    image: mysql:8.4
+    container_name: trampo-plataforma-de-busca-de-empregos-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases:
+          - db
+
+  db_admin:
+    image: phpmyadmin:5
+    container_name: trampo-plataforma-de-busca-de-empregos-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: trampo-plataforma-de-busca-de-empregos-backend
+    restart: unless-stopped
+    environment:
+      APP_DESCRIPTION: "TRAMPO - Plataforma de Busca de Empregos"
+      DB_CLIENT: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: labdb
+      DB_USER: labuser
+      DB_PASSWORD: admin
+      DB_SCHEMA: labuser
+      PORT: 8000
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - backend_node_modules:/app/node_modules
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 45s
+    ports:
+      - "8000:8000"
+
+volumes:
+  db_data:
+  backend_node_modules:
