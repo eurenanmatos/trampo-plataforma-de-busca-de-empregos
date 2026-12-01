@@ -13,6 +13,147 @@ const botaoLimpar = document.getElementById('limpar-filtros');
 
 let todasAsVagas = [];
 
+const CATEGORIAS_URL = 'http://localhost:8000/api/categories';
+
+const modalCadastro = document.getElementById('modal-cadastro');
+const botaoAbrirCadastro = document.getElementById('abrir-cadastro');
+const botaoFecharCadastro = document.getElementById('fechar-cadastro');
+const botaoCancelarCadastro = document.getElementById('cancelar-cadastro');
+const formularioCadastro = document.getElementById('form-cadastro');
+const selectCategoriaCadastro = document.getElementById('cadastro-categoria');
+const mensagemCadastro = document.getElementById('cadastro-mensagem');
+const botaoSalvarCadastro = document.getElementById('salvar-cadastro');
+
+async function carregarCategoriasCadastro() {
+    try {
+        const resposta = await fetch(CATEGORIAS_URL);
+
+        if (!resposta.ok) {
+            throw new Error('Erro ao carregar categorias.');
+        }
+
+        const dados = await resposta.json();
+
+        const categorias = Array.isArray(dados) ? dados : dados.value;
+
+        selectCategoriaCadastro.innerHTML = '<option value="">Selecione uma categoria</option>';
+
+        categorias.forEach(categoria => {
+            const opcao = document.createElement('option');
+
+            opcao.value = categoria.ID;
+            opcao.textContent = categoria.NAME;
+
+            selectCategoriaCadastro.appendChild(opcao);
+        });
+
+    } catch (erro) {
+        selectCategoriaCadastro.innerHTML = '<option value="">Erro ao carregar categorias</option>';
+        console.error(erro);
+    }
+}
+
+function abrirCadastroVaga() {
+    modalCadastro.classList.add('aberto');
+    modalCadastro.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    formularioCadastro.reset();
+    mensagemCadastro.textContent = '';
+    mensagemCadastro.className = '';
+
+    carregarCategoriasCadastro();
+}
+
+function fecharCadastroVaga() {
+    modalCadastro.classList.remove('aberto');
+    modalCadastro.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+botaoAbrirCadastro.addEventListener('click', abrirCadastroVaga);
+
+botaoFecharCadastro.addEventListener('click', fecharCadastroVaga);
+
+botaoCancelarCadastro.addEventListener('click', fecharCadastroVaga);
+
+modalCadastro.querySelectorAll('[data-fechar-cadastro]').forEach(elemento => {
+    elemento.addEventListener('click', fecharCadastroVaga);
+});
+
+
+formularioCadastro.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const salarioMin = document.getElementById('cadastro-salario-min').value;
+    const salarioMax = document.getElementById('cadastro-salario-max').value;
+
+    if (
+        salarioMin !== '' &&
+        salarioMax !== '' &&
+        Number(salarioMin) > Number(salarioMax)
+    ) {
+        mensagemCadastro.textContent = 'O salário mínimo não pode ser maior que o máximo.';
+        mensagemCadastro.className = 'mensagem-erro';
+        return;
+    }
+
+    const vaga = {
+        category_id: Number(selectCategoriaCadastro.value),
+        title: document.getElementById('cadastro-titulo-vaga').value.trim(),
+        company: document.getElementById('cadastro-empresa').value.trim(),
+        description: document.getElementById('cadastro-descricao').value.trim(),
+        location: document.getElementById('cadastro-localizacao').value.trim(),
+        work_model: document.getElementById('cadastro-modalidade').value,
+        work_schedule: document.getElementById('cadastro-jornada').value.trim(),
+        salary_min: salarioMin === '' ? null : Number(salarioMin),
+        salary_max: salarioMax === '' ? null : Number(salarioMax),
+        experience_level: document.getElementById('cadastro-experiencia').value,
+        status: 'aberta'
+    };
+
+    try {
+        botaoSalvarCadastro.disabled = true;
+        botaoSalvarCadastro.textContent = 'Cadastrando...';
+        mensagemCadastro.textContent = 'Enviando oportunidade...';
+        mensagemCadastro.className = '';
+
+        const resposta = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(vaga)
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(resultado.MESSAGE || resultado.message || 'Não foi possível cadastrar a vaga.');
+        }
+
+        mensagemCadastro.textContent = 'Vaga cadastrada com sucesso!';
+        mensagemCadastro.className = 'mensagem-sucesso';
+
+        formularioCadastro.reset();
+
+        await carregarVagas();
+
+        setTimeout(() => {
+            fecharCadastroVaga();
+        }, 1000);
+
+    } catch (erro) {
+        mensagemCadastro.textContent = erro.message;
+        mensagemCadastro.className = 'mensagem-erro';
+
+    } finally {
+        botaoSalvarCadastro.disabled = false;
+        botaoSalvarCadastro.textContent = 'Cadastrar oportunidade';
+    }
+});
+
+
 function normalizar(texto) {
     return String(texto ?? '')
         .normalize('NFD')
