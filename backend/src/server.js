@@ -29,7 +29,7 @@ function bodyValue(body, field) {
 }
 
 function normalizeRows(rows) {
-  return (rows || []).map((row) => upperCaseKeys(row));
+  return (Array.isArray(rows) ? rows : []).map((row) => upperCaseKeys(row));
 }
 
 async function getMysqlPool() {
