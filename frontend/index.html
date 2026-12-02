@@ -1,285 +1,328 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TRAMPO: encontre oportunidades de emprego.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TRAMPO: encontre oportunidades de emprego."
+    />
     <title>TRAMPO | Oportunidades de emprego</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <header class="cabecalho">
-        <div class="container cabecalho-conteudo">
-            <a class="logo" href="#inicio" aria-label="TRAMPO - página inicial">
-                TRAMPO<span>.</span>
-            </a>
+      <div class="container cabecalho-conteudo">
+        <a class="logo" href="#inicio" aria-label="TRAMPO - página inicial">
+          TRAMPO<span>.</span>
+        </a>
 
-            <nav aria-label="Navegação principal">
-                <a href="#inicio">Início</a>
-                <a href="#vagas">Encontrar vagas</a>
-            </nav>
-        </div>
+        <nav aria-label="Navegação principal">
+          <a href="#inicio">Início</a>
+          <a href="#vagas">Encontrar vagas</a>
+        </nav>
+      </div>
     </header>
 
     <main>
-        <section class="hero" id="inicio">
-            <div class="container hero-conteudo">
-                <span class="etiqueta-hero">SUA PRÓXIMA OPORTUNIDADE</span>
-                <h1>O próximo passo da sua carreira começa aqui.</h1>
-                <p>
-                    Encontre oportunidades que combinam com você e dê o próximo
-                    passo na sua trajetória profissional.
-                </p>
+      <section class="hero" id="inicio">
+        <div class="container hero-conteudo">
+          <span class="etiqueta-hero">SUA PRÓXIMA OPORTUNIDADE</span>
+          <h1>O próximo passo da sua carreira começa aqui.</h1>
+          <p>
+            Encontre oportunidades que combinam com você e dê o próximo passo na
+            sua trajetória profissional.
+          </p>
 
-                <a href="#vagas" class="botao botao-verde">Encontrar uma vaga</a>
-            </div>
-        </section>
+          <a href="#vagas" class="botao botao-verde">Encontrar uma vaga</a>
+        </div>
+      </section>
 
-        <section class="secao-vagas container" id="vagas">
-            <div class="titulo-secao">
-                <div>
-                    <p class="sobretitulo">OPORTUNIDADES</p>
-                    <h2>Encontre sua vaga</h2>
-                    <p class="texto-secundario">
-                        Pesquise e filtre oportunidades disponíveis.
-                    </p>
-                </div>
+      <section class="secao-vagas container" id="vagas">
+        <div class="titulo-secao">
+          <div>
+            <p class="sobretitulo">OPORTUNIDADES</p>
+            <h2>Encontre sua vaga</h2>
+            <p class="texto-secundario">
+              Pesquise e filtre oportunidades disponíveis.
+            </p>
+          </div>
 
-               <div class="acoes-vagas">
-    <span id="total-vagas" class="contador">Carregando vagas...</span>
+          <div class="acoes-vagas">
+            <span id="total-vagas" class="contador">Carregando vagas...</span>
 
-    <button type="button" id="abrir-cadastro" class="botao botao-verde">
-        + Cadastrar vaga
-    </button>
-</div>
-               
-            </div>
+            <button type="button" id="abrir-cadastro" class="botao botao-verde">
+              + Cadastrar vaga
+            </button>
+          </div>
+        </div>
 
-            <form id="form-filtros" class="painel-filtros">
-                <div class="campo campo-pesquisa">
-                    <label for="busca">Cargo ou empresa</label>
-                    <input
-                        type="search"
-                        id="busca"
-                        placeholder="Ex.: auxiliar administrativo"
-                    >
-                </div>
+        <form id="form-filtros" class="painel-filtros">
+          <div class="campo campo-pesquisa">
+            <label for="busca">Cargo ou empresa</label>
+            <input
+              type="search"
+              id="busca"
+              placeholder="Ex.: auxiliar administrativo"
+            />
+          </div>
 
-                <div class="campo">
-                    <label for="localizacao">Localização</label>
-                    <input
-                        type="search"
-                        id="localizacao"
-                        placeholder="Ex.: Uberlândia"
-                    >
-                </div>
+          <div class="campo">
+            <label for="localizacao">Localização</label>
+            <input
+              type="search"
+              id="localizacao"
+              placeholder="Ex.: Uberlândia"
+            />
+          </div>
 
-                <div class="campo">
-                    <label for="categoria">Categoria</label>
-                    <select id="categoria">
-                        <option value="">Todas as categorias</option>
-                    </select>
-                </div>
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
 
-                <div class="campo">
-                    <label for="modalidade">Modalidade</label>
-                    <select id="modalidade">
-                        <option value="">Todas</option>
-                        <option value="presencial">Presencial</option>
-                        <option value="hibrido">Híbrido</option>
-                        <option value="remoto">Remoto</option>
-                    </select>
-                </div>
+          <div class="campo">
+            <label for="modalidade">Modalidade</label>
+            <select id="modalidade">
+              <option value="">Todas</option>
+              <option value="presencial">Presencial</option>
+              <option value="hibrido">Híbrido</option>
+              <option value="remoto">Remoto</option>
+            </select>
+          </div>
 
-                <div class="campo">
-                    <label for="ordenacao">Ordenar por</label>
-                    <select id="ordenacao">
-                        <option value="recentes">Mais recentes</option>
-                        <option value="salario-desc">Maior salário</option>
-                        <option value="salario-asc">Menor salário</option>
-                        <option value="titulo">Nome da vaga</option>
-                    </select>
-                </div>
+          <div class="campo">
+            <label for="ordenacao">Ordenar por</label>
+            <select id="ordenacao">
+              <option value="recentes">Mais recentes</option>
+              <option value="salario-desc">Maior salário</option>
+              <option value="salario-asc">Menor salário</option>
+              <option value="titulo">Nome da vaga</option>
+            </select>
+          </div>
 
-                <button type="button" id="limpar-filtros" class="botao botao-secundario">
-                    Limpar filtros
-                </button>
-            </form>
+          <button
+            type="button"
+            id="limpar-filtros"
+            class="botao botao-secundario"
+          >
+            Limpar filtros
+          </button>
+        </form>
 
-            <div id="lista-vagas" class="lista-vagas" aria-live="polite">
-                <p class="mensagem">Carregando oportunidades...</p>
-            </div>
-        </section>
+        <div id="lista-vagas" class="lista-vagas" aria-live="polite">
+          <p class="mensagem">Carregando oportunidades...</p>
+        </div>
+      </section>
     </main>
 
     <footer class="rodape">
-        <div class="container rodape-conteudo">
-            <a class="logo logo-rodape" href="#inicio">TRAMPO<span>.</span></a>
-            <p>Conectando pessoas a oportunidades.</p>
-        </div>
+      <div class="container rodape-conteudo">
+        <a class="logo logo-rodape" href="#inicio">TRAMPO<span>.</span></a>
+        <p>Conectando pessoas a oportunidades.</p>
+      </div>
     </footer>
 
-    
-<div id="modal-vaga" class="modal-vaga" aria-hidden="true">
-    <div class="modal-fundo" data-fechar-modal></div>
+    <div id="modal-vaga" class="modal-vaga" aria-hidden="true">
+      <div class="modal-fundo" data-fechar-modal></div>
 
-    <section
+      <section
         class="modal-conteudo"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-titulo"
-    >
+      >
         <div class="modal-cabecalho">
-            <div>
-                <p class="sobretitulo">DETALHES DA OPORTUNIDADE</p>
-                <h2 id="modal-titulo">Detalhes da vaga</h2>
-                <p id="modal-empresa" class="modal-empresa"></p>
-            </div>
+          <div>
+            <p class="sobretitulo">DETALHES DA OPORTUNIDADE</p>
+            <h2 id="modal-titulo">Detalhes da vaga</h2>
+            <p id="modal-empresa" class="modal-empresa"></p>
+          </div>
 
-            <button
-                type="button"
-                id="fechar-modal"
-                class="botao-fechar"
-                aria-label="Fechar detalhes da vaga"
-            >×</button>
+          <button
+            type="button"
+            id="fechar-modal"
+            class="botao-fechar"
+            aria-label="Fechar detalhes da vaga"
+          >
+            ×
+          </button>
         </div>
 
         <div id="modal-corpo" class="modal-corpo">
-            <p class="mensagem">Selecione uma vaga para ver os detalhes.</p>
+          <p class="mensagem">Selecione uma vaga para ver os detalhes.</p>
         </div>
 
         <div class="modal-acoes">
-            <button type="button" id="modal-fechar-rodape" class="botao botao-secundario">
-                Voltar às vagas
-            </button>
-        </div>
-    </section>
-</div>
-<div id="modal-cadastro" class="modal-vaga" aria-hidden="true">
-    <div class="modal-fundo" data-fechar-cadastro></div>
+          <button type="button" id="editar-vaga" class="botao botao-verde">
+            Editar vaga
+          </button>
 
-    <section
+          <button
+            type="button"
+            id="excluir-vaga"
+            class="botao botao-secundario"
+          >
+            Excluir vaga
+          </button>
+
+          <button
+            type="button"
+            id="modal-fechar-rodape"
+            class="botao botao-secundario"
+          >
+            Voltar às vagas
+          </button>
+        </div>
+      </section>
+    </div>
+    <div id="modal-cadastro" class="modal-vaga" aria-hidden="true">
+      <div class="modal-fundo" data-fechar-cadastro></div>
+
+      <section
         class="modal-conteudo"
         role="dialog"
         aria-modal="true"
         aria-labelledby="cadastro-titulo"
-    >
+      >
         <div class="modal-cabecalho">
-            <div>
-                <p class="sobretitulo">NOVA OPORTUNIDADE</p>
-                <h2 id="cadastro-titulo">Cadastrar vaga</h2>
-                <p class="modal-empresa">Preencha os dados da oportunidade.</p>
-            </div>
+          <div>
+            <p class="sobretitulo">NOVA OPORTUNIDADE</p>
+            <h2 id="cadastro-titulo">Cadastrar vaga</h2>
+            <p class="modal-empresa">Preencha os dados da oportunidade.</p>
+          </div>
 
-            <button
-                type="button"
-                id="fechar-cadastro"
-                class="botao-fechar"
-                aria-label="Fechar cadastro"
-            >×</button>
+          <button
+            type="button"
+            id="fechar-cadastro"
+            class="botao-fechar"
+            aria-label="Fechar cadastro"
+          >
+            ×
+          </button>
         </div>
 
         <form id="form-cadastro">
-            <div class="modal-corpo">
-                <div class="campo">
-                    <label for="cadastro-titulo-vaga">Cargo *</label>
-                    <input type="text" id="cadastro-titulo-vaga" required>
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-empresa">Empresa *</label>
-                    <input type="text" id="cadastro-empresa" required>
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-categoria">Categoria *</label>
-                    <select id="cadastro-categoria" required>
-                        <option value="">Carregando categorias...</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-localizacao">Localização *</label>
-                    <input type="text" id="cadastro-localizacao" required>
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-modalidade">Modalidade *</label>
-                    <select id="cadastro-modalidade" required>
-                        <option value="">Selecione</option>
-                        <option value="presencial">Presencial</option>
-                        <option value="hibrido">Híbrido</option>
-                        <option value="remoto">Remoto</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-jornada">Jornada de trabalho *</label>
-                    <input
-                        type="text"
-                        id="cadastro-jornada"
-                        placeholder="Ex.: Segunda a sexta, 8h às 18h"
-                        required
-                    >
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-experiencia">Experiência *</label>
-                    <select id="cadastro-experiencia" required>
-                        <option value="">Selecione</option>
-                        <option value="sem_experiencia">Sem experiência</option>
-                        <option value="junior">Júnior</option>
-                        <option value="pleno">Pleno</option>
-                        <option value="senior">Sênior</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-salario-min">Salário mínimo (R$)</label>
-                    <input
-                        type="number"
-                        id="cadastro-salario-min"
-                        min="0"
-                        step="0.01"
-                    >
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-salario-max">Salário máximo (R$)</label>
-                    <input
-                        type="number"
-                        id="cadastro-salario-max"
-                        min="0"
-                        step="0.01"
-                    >
-                </div>
-
-                <div class="campo">
-                    <label for="cadastro-descricao">Descrição da vaga *</label>
-                    <textarea id="cadastro-descricao" rows="5" required></textarea>
-                </div>
-
-                <p id="cadastro-mensagem" aria-live="polite"></p>
+          <div class="modal-corpo">
+            <div class="campo">
+              <label for="cadastro-titulo-vaga">Cargo *</label>
+              <input type="text" id="cadastro-titulo-vaga" required />
             </div>
 
-            <div class="modal-acoes">
-                <button type="button" id="cancelar-cadastro" class="botao botao-secundario">
-                    Cancelar
-                </button>
-
-                <button type="submit" id="salvar-cadastro" class="botao botao-verde">
-                    Cadastrar oportunidade
-                </button>
+            <div class="campo">
+              <label for="cadastro-empresa">Empresa *</label>
+              <input type="text" id="cadastro-empresa" required />
             </div>
+
+            <div class="campo">
+              <label for="cadastro-categoria">Categoria *</label>
+              <select id="cadastro-categoria" required>
+                <option value="">Carregando categorias...</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-localizacao">Localização *</label>
+              <input type="text" id="cadastro-localizacao" required />
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-modalidade">Modalidade *</label>
+              <select id="cadastro-modalidade" required>
+                <option value="">Selecione</option>
+                <option value="presencial">Presencial</option>
+                <option value="hibrido">Híbrido</option>
+                <option value="remoto">Remoto</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-jornada">Jornada de trabalho *</label>
+              <input
+                type="text"
+                id="cadastro-jornada"
+                placeholder="Ex.: Segunda a sexta, 8h às 18h"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-experiencia">Experiência *</label>
+              <select id="cadastro-experiencia" required>
+                <option value="">Selecione</option>
+                <option value="sem_experiencia">Sem experiência</option>
+                <option value="junior">Júnior</option>
+                <option value="pleno">Pleno</option>
+                <option value="senior">Sênior</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-status">Status da vaga *</label>
+              <select id="cadastro-status" required>
+                <option value="aberta">Aberta</option>
+                <option value="fechada">Fechada</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-salario-min">Salário mínimo (R$)</label>
+              <input
+                type="number"
+                id="cadastro-salario-min"
+                min="0"
+                step="0.01"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-salario-max">Salário máximo (R$)</label>
+              <input
+                type="number"
+                id="cadastro-salario-max"
+                min="0"
+                step="0.01"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="cadastro-descricao">Descrição da vaga *</label>
+              <textarea id="cadastro-descricao" rows="5" required></textarea>
+            </div>
+
+            <p id="cadastro-mensagem" aria-live="polite"></p>
+          </div>
+
+          <div class="modal-acoes">
+            <button
+              type="submit"
+              id="salvar-cadastro"
+              class="botao botao-verde"
+            >
+              Cadastrar oportunidade
+            </button>
+
+            <button
+              type="button"
+              id="cancelar-cadastro"
+              class="botao botao-secundario"
+            >
+              Cancelar
+            </button>
+          </div>
         </form>
-    </section>
-</div>
-</body>
+      </section>
+    </div>
+  </body>
 </html>

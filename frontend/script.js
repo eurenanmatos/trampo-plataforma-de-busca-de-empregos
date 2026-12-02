@@ -18,11 +18,18 @@ const CATEGORIAS_URL = 'http://localhost:8000/api/categories';
 const modalCadastro = document.getElementById('modal-cadastro');
 const botaoAbrirCadastro = document.getElementById('abrir-cadastro');
 const botaoFecharCadastro = document.getElementById('fechar-cadastro');
-const botaoCancelarCadastro = document.getElementById('cancelar-cadastro');
+const botaoCancelarCadastro = document.getElementById('fechar-cadastro');
 const formularioCadastro = document.getElementById('form-cadastro');
 const selectCategoriaCadastro = document.getElementById('cadastro-categoria');
 const mensagemCadastro = document.getElementById('cadastro-mensagem');
 const botaoSalvarCadastro = document.getElementById('salvar-cadastro');
+const campoStatusCadastro = document.getElementById('cadastro-status');
+const botaoEditarVaga = document.getElementById('editar-vaga');
+const botaoExcluirVaga = document.getElementById('excluir-vaga');
+
+let vagaEmEdicaoId = null;
+let statusAtualEdicao = 'aberta';
+let vagaAtualDetalhes = null;
 
 async function carregarCategoriasCadastro() {
     try {
@@ -53,17 +60,64 @@ async function carregarCategoriasCadastro() {
     }
 }
 
+
 function abrirCadastroVaga() {
+    vagaEmEdicaoId = null;
+    statusAtualEdicao = 'aberta';
+
+    document.getElementById('cadastro-titulo').textContent = 'Cadastrar vaga';
+    document.querySelector('#modal-cadastro .sobretitulo').textContent = 'NOVA OPORTUNIDADE';
+    botaoSalvarCadastro.textContent = 'Cadastrar oportunidade';
+
+    formularioCadastro.reset();
+    campoStatusCadastro.value = 'aberta';
+
     modalCadastro.classList.add('aberto');
     modalCadastro.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    formularioCadastro.reset();
     mensagemCadastro.textContent = '';
     mensagemCadastro.className = '';
 
     carregarCategoriasCadastro();
 }
+
+
+async function editarVaga(vaga) {
+    vagaEmEdicaoId = vaga.ID;
+    statusAtualEdicao = vaga.STATUS;
+
+    fecharDetalhesVaga();
+
+    formularioCadastro.reset();
+
+    document.getElementById('cadastro-titulo').textContent = 'Editar vaga';
+    document.querySelector('#modal-cadastro .sobretitulo').textContent = 'EDITAR OPORTUNIDADE';
+    botaoSalvarCadastro.textContent = 'Salvar alterações';
+
+    document.getElementById('cadastro-titulo-vaga').value = vaga.TITLE;
+    document.getElementById('cadastro-empresa').value = vaga.COMPANY;
+    document.getElementById('cadastro-localizacao').value = vaga.LOCATION;
+    document.getElementById('cadastro-modalidade').value = vaga.WORK_MODEL;
+    document.getElementById('cadastro-jornada').value = vaga.WORK_SCHEDULE;
+    document.getElementById('cadastro-experiencia').value = vaga.EXPERIENCE_LEVEL;
+    document.getElementById('cadastro-salario-min').value = vaga.SALARY_MIN ?? '';
+    document.getElementById('cadastro-salario-max').value = vaga.SALARY_MAX ?? '';
+    document.getElementById('cadastro-descricao').value = vaga.DESCRIPTION;
+    campoStatusCadastro.value = vaga.STATUS;
+
+    mensagemCadastro.textContent = '';
+    mensagemCadastro.className = '';
+
+    modalCadastro.classList.add('aberto');
+    modalCadastro.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    await carregarCategoriasCadastro();
+    selectCategoriaCadastro.value = vaga.CATEGORY_ID;
+}
+
+
 
 function fecharCadastroVaga() {
     modalCadastro.classList.remove('aberto');
@@ -80,6 +134,7 @@ botaoCancelarCadastro.addEventListener('click', fecharCadastroVaga);
 modalCadastro.querySelectorAll('[data-fechar-cadastro]').forEach(elemento => {
     elemento.addEventListener('click', fecharCadastroVaga);
 });
+
 
 
 formularioCadastro.addEventListener('submit', async (evento) => {
@@ -109,33 +164,42 @@ formularioCadastro.addEventListener('submit', async (evento) => {
         salary_min: salarioMin === '' ? null : Number(salarioMin),
         salary_max: salarioMax === '' ? null : Number(salarioMax),
         experience_level: document.getElementById('cadastro-experiencia').value,
-        status: 'aberta'
+        status: campoStatusCadastro.value
     };
+
+    const editando = vagaEmEdicaoId !== null;
 
     try {
         botaoSalvarCadastro.disabled = true;
-        botaoSalvarCadastro.textContent = 'Cadastrando...';
-        mensagemCadastro.textContent = 'Enviando oportunidade...';
+        botaoSalvarCadastro.textContent = editando ? 'Salvando alterações...' : 'Cadastrando...';
+        mensagemCadastro.textContent = editando ? 'Atualizando oportunidade...' : 'Enviando oportunidade...';
         mensagemCadastro.className = '';
 
-        const resposta = await fetch(API_URL, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(vaga)
-        });
+        const resposta = await fetch(
+            editando ? `${API_URL}/${vagaEmEdicaoId}` : API_URL,
+            {
+                method: editando ? 'PUT' : 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(vaga)
+            }
+        );
 
         const resultado = await resposta.json();
 
         if (!resposta.ok) {
-            throw new Error(resultado.MESSAGE || resultado.message || 'Não foi possível cadastrar a vaga.');
+            throw new Error(resultado.MESSAGE || resultado.message || 'Não foi possível salvar a vaga.');
         }
 
-        mensagemCadastro.textContent = 'Vaga cadastrada com sucesso!';
+        mensagemCadastro.textContent = editando
+            ? 'Vaga atualizada com sucesso!'
+            : 'Vaga cadastrada com sucesso!';
         mensagemCadastro.className = 'mensagem-sucesso';
 
         formularioCadastro.reset();
+        vagaEmEdicaoId = null;
+        statusAtualEdicao = 'aberta';
 
         await carregarVagas();
 
@@ -152,6 +216,7 @@ formularioCadastro.addEventListener('submit', async (evento) => {
         botaoSalvarCadastro.textContent = 'Cadastrar oportunidade';
     }
 });
+
 
 
 function normalizar(texto) {
@@ -502,6 +567,8 @@ async function abrirDetalhesVaga(id) {
 
         const vaga = await resposta.json();
 
+        vagaAtualDetalhes = vaga;
+
         modalTitulo.textContent = formatarCampo(vaga.TITLE, 'Detalhes da vaga');
         modalEmpresa.textContent =
             `${formatarCampo(vaga.COMPANY)} · ${formatarCampo(vaga.LOCATION)}`;
@@ -551,6 +618,51 @@ document.getElementById('modal-fechar-rodape')
 
 modalVaga.querySelectorAll('[data-fechar-modal]').forEach(elemento => {
     elemento.addEventListener('click', fecharDetalhesVaga);
+});
+
+botaoEditarVaga.addEventListener('click', () => {
+    if (vagaAtualDetalhes) {
+        editarVaga(vagaAtualDetalhes);
+    }
+});
+
+botaoExcluirVaga.addEventListener('click', async () => {
+    if (!vagaAtualDetalhes) {
+        return;
+    }
+
+    const confirmar = confirm(
+        `Tem certeza que deseja excluir a vaga "${vagaAtualDetalhes.TITLE}"?`
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch(
+            `${API_URL}/${vagaAtualDetalhes.ID}`,
+            {
+                method: 'DELETE'
+            }
+        );
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(resultado.MESSAGE || 'Não foi possível excluir a vaga.');
+        }
+
+        fecharDetalhesVaga();
+        vagaAtualDetalhes = null;
+
+        await carregarVagas();
+
+        alert('Vaga excluída com sucesso!');
+
+    } catch (erro) {
+        alert(erro.message);
+    }
 });
 
 document.addEventListener('keydown', evento => {
